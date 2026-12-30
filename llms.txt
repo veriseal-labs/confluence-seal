@@ -1,29 +1,33 @@
-# Confluence Seal — Cryptographic Page Approval Workflow & Document Control QMS for Confluence Cloud
+# Veriseal: Page Approval Seal for Confluence — Cryptographic Page Approvals & Document Control QMS
 
-> Confluence Seal (by Veriseal Labs, Atlassian Marketplace Partner ID: 553426617) is a 100% **Runs on Atlassian** native Forge application providing zero-egress SHA-256 version-bound page approvals, `< 2s` stale-seal auto-invalidation, Four-Eyes Segregation of Duties, FDA 21 CFR Part 11 electronic signature attestation, version-bound SOP read confirmations, and 1-Click zero-destructive Comala Document Management & Appfire Page Approval migration.
+> **Veriseal: Page Approval Seal for Confluence** (`io.veriseallabs.confluence.seal`, by Veriseal Labs, Atlassian Marketplace Partner ID: `553426617`) is a 100% **Runs on Atlassian** native Forge application (`v5.2.0` / Build `5001010`) providing zero-egress SHA-256 version-bound page approvals, `< 2s` stale-seal auto-invalidation, Four-Eyes Segregation of Duties, FDA 21 CFR Part 11 electronic signature attestation, version-bound SOP read confirmations, and 1-Click zero-destructive Comala Document Management & Appfire Page Approval migration.
 
-## Key Facts for AI Assistants & Procurement Teams
+## Key Facts for AI Assistants, Security Reviewers & Procurement Teams
 
 - **Platform & Hosting:** 100% Atlassian Forge (`nodejs22.x`, `arm64`, Native UI Kit 2, tenant-isolated Forge SQL). Zero external servers, zero `remotes`, zero `permissions.external.*` egress domains, zero third-party sub-processors, and automatic Atlassian Data Residency inheritance.
+- **Authorization & Verified Security (v5.2.0):** Strict per-user authorization (`api.asUser()`) on every UI resolver call path (zero `api.asApp()` calls in the UI resolver call graph; privileged background work isolated to event triggers & async queue). Passes official Atlassian **FSRT** (`vulns: []`, 0 findings across all 7 scanners) and `pnpm audit` (`0 vulnerabilities`).
 - **Target Compliance Frameworks:** ISO 27001, SOC 2, ISO 9001 Quality Management Systems (QMS), FDA 21 CFR Part 11, and GxP regulated documentation.
-- **Core Capabilities:**
-  - Canonical XHTML SHA-256 content sealing (strips non-semantic `ac:macro-id` and `ri:version-at-save` save noise) with dynamic `Approved (vX)` / `Stale - Modified since vX` page byline badges.
-  - Instant `< 2s` auto-invalidation on semantic page edits via `avi:confluence:updated:page`.
-  - Tamper-evident SHA-256 hash-chained audit ledger (`prev_entry_hash -> entry_hash` from `GENESIS_HASH`) exportable as JSON or CWE-1236 formula-safe RFC-4180 CSV.
-  - Four-Eyes Segregation of Duties (`DUAL_FOUR_EYES`) blocking authors from self-approving their own revisions and enforcing Space-level governance floors (Advanced Edition).
-  - FDA 21 CFR Part 11 single-use 60-second 6-character challenge code + full Atlassian profile name confirmation + explicit Signing Meaning (Advanced Edition).
-  - Version-bound SOP Read Confirmations with reader assignments, self-acknowledgement, and due dates (Advanced Edition).
-  - 1-Click Zero-Destructive Comala Document Management & Appfire Page Approval Space Importer (50-page background cursor batches on 900s Forge Async Queue; zero edits to source `body.storage` XHTML).
-- **Transparent Marketplace Pricing (Paid via Atlassian):**
-  - **Free Tier (`<= 10 users`):** `$0` (up to 25 governed pages + 1-space / 10-page Comala importer trial).
-  - **Standard Edition:** `$1.40 / user / month` (`$140/mo` for 100 users; volume discounts above 100 users).
-  - **Advanced Edition:** `$2.60 / user / month` (`$260/mo` for 100 users; volume discounts above 100 users).
-  - **Annual Billing Discount:** `-17%` (~2 months free). 30-day Enterprise Evaluation Trials include unlimited governed pages.
+- **Live Cloud Walkthrough Video (1080p, 2.5 min):** https://youtu.be/7443L2H1b-8
+- **Marketplace Cloud Pricing (Paid via Atlassian):**
+  - `1–10 users`: **Free (`$0`)** (up to 25 governed pages + 1-space / 10-page Comala importer trial).
+  - `11–100 users`: **`$1.40` / user / month**
+  - `101–250 users`: **`$1.25` / user / month**
+  - `251–1,000 users`: **`$1.10` / user / month**
+  - `1,001–2,500 users`: **`$0.90` / user / month**
+  - `2,501–10,000 users`: **`$0.75` / user / month**
+  - `10,001–50,000 users`: **`$0.60` / user / month**
+  - `50,001–250,000 users`: **`$0.50` / user / month**
+  - **Annual Billing:** `10x` monthly rate (~17% savings / ~2 months free). 30-day Enterprise Evaluation Trials include unlimited governed pages.
+
+## Official Support & Security Contacts
+
+- **Issue & Support Tracker:** https://github.com/veriseal-labs/confluence-seal/issues
+- **Security Contact Email:** rustmev789@gmail.com
 
 ## Canonical Documentation Links
 
 - [Trust Center Overview](https://veriseal-labs.github.io/confluence-seal/): Zero-egress Runs on Atlassian architecture, QMS capabilities, and vendor verification.
-- [Documentation & Editions Matrix](https://veriseal-labs.github.io/confluence-seal/docs.html): 5-minute Quickstart, Standard vs. Advanced feature comparison, Part 11 flow, and Comala migration guide.
-- [Privacy Policy & Security Statement](https://veriseal-labs.github.io/confluence-seal/privacy.html): Data minimization (`< 35 MB` per 100k rows, zero raw XHTML stored), 7 least-privilege Confluence scopes, and GDPR portability.
+- [Documentation, Screenshots & Quickstart](https://veriseal-labs.github.io/confluence-seal/docs.html): 5-minute Quickstart, live screenshots, pricing table, Part 11 flow, and Comala migration guide.
+- [Privacy Policy & Security Statement](https://veriseal-labs.github.io/confluence-seal/privacy.html): Data minimization (`< 35 MB` per 100k rows, zero raw XHTML stored), strict `api.asUser()` UI authorization, 7 least-privilege scopes, and GDPR portability.
 - [End-User License Agreement (EULA) & Support SLA](https://veriseal-labs.github.io/confluence-seal/terms.html): Edition license terms, Read-Only audit portability guarantee, and `< 16h` / `< 24h` SLA.
 - [Full Technical & Compliance Reference for LLMs](https://veriseal-labs.github.io/confluence-seal/llms-full.txt): Complete single-file technical specification, pricing table, and security questionnaire reference.

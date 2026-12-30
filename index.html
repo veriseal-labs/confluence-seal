@@ -3,24 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Confluence Seal — Zero-Egress Page Approval Workflow, 21 CFR Part 11 &amp; ISO 27001 QMS</title>
-  <meta name="description" content="Cryptographic Confluence page approval workflow and document control QMS. 100% Runs on Atlassian (zero egress), FDA 21 CFR Part 11 electronic signatures, Four-Eyes review, SOP read confirmations, and 1-Click Comala migration." />
-  <meta name="keywords" content="Confluence page approval workflow, document control QMS, ISO 27001 Confluence, SOC 2 document approval, FDA 21 CFR Part 11 electronic signature, Four-Eyes review Confluence, SOP read confirmations, Comala Document Management alternative, Runs on Atlassian zero egress" />
+  <title>Veriseal: Page Approval Seal for Confluence — Zero-Egress QMS &amp; 21 CFR Part 11</title>
+  <meta name="description" content="Veriseal: Page Approval Seal for Confluence — cryptographic page approval workflow and document control QMS. 100% Runs on Atlassian (zero egress), FDA 21 CFR Part 11 electronic signatures, Four-Eyes review, SOP read confirmations, and 1-Click Comala migration." />
+  <meta name="keywords" content="Veriseal Page Approval Seal for Confluence, Confluence page approval workflow, document control QMS, ISO 27001 Confluence, SOC 2 document approval, FDA 21 CFR Part 11 electronic signature, Four-Eyes review Confluence, SOP read confirmations, Comala Document Management alternative, Runs on Atlassian zero egress" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://veriseal-labs.github.io/confluence-seal/" />
+  <link rel="icon" type="image/png" href="assets/app-logo-144x144.png" />
 
   <!-- OpenGraph Metadata -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Confluence Seal by Veriseal Labs" />
-  <meta property="og:title" content="Confluence Seal — Cryptographic Page Approvals, Four-Eyes &amp; 21 CFR Part 11" />
+  <meta property="og:site_name" content="Veriseal Labs" />
+  <meta property="og:title" content="Veriseal: Page Approval Seal for Confluence — Cryptographic Approvals &amp; 21 CFR Part 11" />
   <meta property="og:description" content="Version-bound SHA-256 Confluence page approvals, <2s auto-invalidation, Four-Eyes Segregation of Duties, 21 CFR Part 11 attestation, SOP read confirmations, and 1-Click Comala migration — 100% Runs on Atlassian with zero external egress." />
   <meta property="og:url" content="https://veriseal-labs.github.io/confluence-seal/" />
   <meta property="og:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Confluence Seal — 100% Runs on Atlassian Document Control &amp; Page Approvals" />
-  <meta name="twitter:description" content="SHA-256 hash-chained Confluence page approvals, Four-Eyes review, FDA 21 CFR Part 11 e-signatures, SOP read confirmations &amp; 1-Click Comala Importer. Free <=10 users; Standard $1.40/user/mo; Advanced $2.60/user/mo." />
+  <meta name="twitter:title" content="Veriseal: Page Approval Seal for Confluence — 100% Runs on Atlassian" />
+  <meta name="twitter:description" content="SHA-256 hash-chained Confluence page approvals, Four-Eyes review, FDA 21 CFR Part 11 e-signatures, SOP read confirmations &amp; 1-Click Comala Importer. Free <=10 users; volume tiers from $1.40 down to $0.50/user/mo." />
   <meta name="twitter:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
 
   <link rel="stylesheet" href="styles.css" />
@@ -32,10 +33,12 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Confluence Seal",
+        "name": "Veriseal: Page Approval Seal for Confluence",
+        "alternateName": "Veriseal",
         "applicationCategory": "BusinessApplication",
         "applicationSubCategory": "Confluence Document Control & Quality Management System (QMS)",
         "operatingSystem": "Atlassian Confluence Cloud (Atlassian Forge)",
+        "softwareVersion": "5.2.0",
         "url": "https://veriseal-labs.github.io/confluence-seal/",
         "description": "Zero-egress cryptographic Confluence page approval workflow, Four-Eyes Segregation of Duties, FDA 21 CFR Part 11 electronic signature attestation, version-bound SOP read confirmations, and 1-Click zero-destructive Comala Document Management & Appfire Page Approval migration — 100% Runs on Atlassian.",
         "author": {
@@ -47,6 +50,7 @@
           "Version-bound Canonical SHA-256 Confluence page approval seals",
           "Automatic <2s stale-seal invalidation on page edit (avi:confluence:updated:page)",
           "100% Runs on Atlassian architecture with zero external network egress and automatic Data Residency",
+          "Strict per-user authorization (api.asUser()) across every UI resolver path",
           "Tamper-evident SHA-256 hash-chained audit ledger in isolated Forge SQL",
           "Four-Eyes Segregation of Duties blocking author self-approval (Advanced Edition)",
           "FDA 21 CFR Part 11 60-second single-use verification code, full-name confirmation, and Signing Meaning (Advanced Edition)",
@@ -64,7 +68,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Standard Edition (Monthly per User — 17% Discount on Annual Billing)",
+            "name": "Cloud Monthly per User (11-100 Users — Volume Discounts down to $0.50/user/mo)",
             "price": "1.40",
             "priceCurrency": "USD",
             "priceSpecification": {
@@ -73,20 +77,7 @@
               "priceCurrency": "USD",
               "unitText": "USER/MONTH"
             },
-            "description": "Unlimited governed pages, Single-Signer and Quorum approval workflows, SOP read confirmations, and CSV/JSON audit exports. Save 17% (~2 months free) with Annual Billing."
-          },
-          {
-            "@type": "Offer",
-            "name": "Advanced Edition (Monthly per User — 17% Discount on Annual Billing)",
-            "price": "2.60",
-            "priceCurrency": "USD",
-            "priceSpecification": {
-              "@type": "UnitPriceSpecification",
-              "price": "2.60",
-              "priceCurrency": "USD",
-              "unitText": "USER/MONTH"
-            },
-            "description": "All Standard features plus Four-Eyes Segregation of Duties, FDA 21 CFR Part 11 60s challenge attestation, SOP read due dates, and unlimited 1-Click Comala / Page Approval Space Imports. Save 17% (~2 months free) with Annual Billing."
+            "description": "11-100: $1.40, 101-250: $1.25, 251-1,000: $1.10, 1,001-2,500: $0.90, 2,501-10,000: $0.75, 10,001-50,000: $0.60, 50,001-250,000: $0.50 per user/month. Annual billing is 10x monthly (~17% savings)."
           }
         ]
       },
@@ -95,18 +86,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does Confluence Seal transmit any page data outside Atlassian Cloud?",
+            "name": "Does Veriseal transmit any page data outside Atlassian Cloud?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Confluence Seal is 100% Runs on Atlassian eligible. Its Forge manifest declares zero external remotes, zero permissions.external egress rules, and zero dynamic web triggers. All compute runs on Atlassian Forge (nodejs22.x) and only compact SHA-256 digests and audit metadata reside in tenant-isolated Forge SQL, inheriting your site's Atlassian Data Residency automatically."
+              "text": "No. Veriseal: Page Approval Seal for Confluence is 100% Runs on Atlassian eligible. Its Forge manifest declares zero external remotes, zero permissions.external egress rules, and zero dynamic web triggers. All compute runs on Atlassian Forge (nodejs22.x) and only compact SHA-256 digests and audit metadata reside in tenant-isolated Forge SQL, inheriting your site's Atlassian Data Residency automatically."
             }
           },
           {
             "@type": "Question",
-            "name": "How does Confluence Seal support FDA 21 CFR Part 11, ISO 27001, and SOC 2 audits?",
+            "name": "How does Veriseal enforce user authorization?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every approval, rejection, review request, and edit invalidation is chained via SHA-256 (prev_entry_hash -> entry_hash) in Forge SQL. Advanced Edition enforces Four-Eyes Segregation of Duties (blocking authors from self-approving) and a single-use 60-second Part 11 verification code paired with full Atlassian profile name confirmation and explicit Signing Meaning, exportable as JSON or CWE-1236 formula-safe RFC-4180 CSV."
+              "text": "Production v5.2.0 enforces strict per-user authorization (api.asUser()) across every UI resolver call path with zero api.asApp() calls reachable from user-facing resolvers. Background event triggers and async queue jobs run in isolated non-UI modules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Veriseal support FDA 21 CFR Part 11, ISO 27001, and SOC 2 audits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every approval, rejection, review request, and edit invalidation is chained via SHA-256 (prev_entry_hash -> entry_hash) in Forge SQL. Advanced Edition enforces Four-Eyes Segregation of Duties and a single-use 60-second Part 11 verification code paired with full Atlassian profile name confirmation and explicit Signing Meaning, exportable as JSON or CWE-1236 formula-safe RFC-4180 CSV."
             }
           },
           {
@@ -114,15 +113,7 @@
             "name": "Can we migrate from Comala Document Management or Appfire Page Approval without modifying our Confluence pages?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Confluence Seal includes a 1-Click Zero-Destructive Space Importer powered by a 900-second background cursor worker (50 pages per batch). It reads legacy Comala (workflow, cw-state, state) and Appfire Page Approval (pageapproval, page-approval) macros read-only, creates version-bound seals and COMALA_HISTORICAL_IMPORT audit entries, and never alters a single byte of source page XHTML."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much does Confluence Seal cost compared to legacy Confluence workflow suites?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Confluence Seal is Free for teams up to 10 users, $1.40/user/month for Standard Edition, and $2.60/user/month for Advanced Edition (with volume tier discounts above 100 users and an automatic 17% discount on Annual Billing) — typically 40% to 60% lower TCO than legacy enterprise workflow plugins."
+              "text": "Yes. Veriseal includes a 1-Click Zero-Destructive Space Importer powered by a 900-second background cursor worker (50 pages per batch). It reads legacy Comala and Appfire Page Approval macros read-only, creates version-bound seals and COMALA_HISTORICAL_IMPORT audit entries, and never alters a single byte of source page XHTML."
             }
           }
         ]
@@ -135,14 +126,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-            <path d="M12 1.75L3.75 5.3V11.15C3.75 16.55 7.27 21.38 12 22.8C16.73 21.38 20.25 16.55 20.25 11.15V5.3L12 1.75Z" fill="#ffffff"/>
-            <circle cx="12" cy="12.1" r="5.2" stroke="#059669" stroke-width="1.3"/>
-            <path d="M10.6 14.9L8.1 12.4L9.25 11.25L10.6 12.6L14.7 8.5L15.85 9.65L10.6 14.9Z" fill="#0b2545"/>
-          </svg>
-        </span>
-        <span>Confluence Seal</span>
+        <img class="brand-logo-img" src="assets/app-logo-144x144.png" alt="Veriseal logo" width="30" height="30" />
+        <span>Veriseal: Page Approval Seal for Confluence</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="active" href="index.html">Trust Center</a>
@@ -157,18 +142,20 @@
     <div class="container">
       <div class="badge-row">
         <span class="badge">100% Runs on Atlassian</span>
-        <span class="badge badge-blue">Zero External Egress</span>
+        <span class="badge badge-blue">Zero External Egress &middot; v5.2.0</span>
         <span class="badge badge-blue">ISO 27001 / SOC 2 / FDA 21 CFR Part 11</span>
       </div>
-      <h1>Cryptographic Confluence Page Approval Workflow &amp; Document Control QMS</h1>
+      <h1>Veriseal: Page Approval Seal for Confluence</h1>
       <p>
-        Confluence Seal delivers tamper-evident SHA-256 page approvals, Four-Eyes Segregation of Duties,
-        single-use 60-second FDA 21 CFR Part 11 electronic signatures, version-bound SOP read confirmations,
-        and 1-Click zero-destructive Comala migration—running exclusively on Atlassian Forge with zero third-party sub-processors.
+        Tamper-evident SHA-256 page approvals, Four-Eyes Segregation of Duties, single-use 60-second
+        FDA 21 CFR Part 11 electronic signatures, version-bound SOP read confirmations, and 1-Click
+        zero-destructive Comala migration — running exclusively on Atlassian Forge with strict
+        <code>api.asUser()</code> authorization and zero third-party sub-processors.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="docs.html">Read 5-Minute Quickstart &amp; Pricing</a>
-        <a class="btn btn-secondary" href="privacy.html">View Zero-Egress Security Statement</a>
+        <a class="btn btn-primary" href="docs.html">Read Documentation &amp; Screenshots</a>
+        <a class="btn btn-video" href="https://youtu.be/7443L2H1b-8" target="_blank" rel="noopener noreferrer">Watch 2.5-Minute Live Cloud Walkthrough (1080p) &#8599;</a>
+        <a class="btn btn-secondary" href="privacy.html">Zero-Egress Security Statement</a>
       </div>
     </div>
   </section>
@@ -177,7 +164,7 @@
     <section aria-label="Key Architecture Metrics" class="kpi-strip">
       <div class="kpi">
         <div class="num">0</div>
-        <div class="label">External Egress Domains or Sub-Processors</div>
+        <div class="label">External Egress Domains or FSRT Findings</div>
       </div>
       <div class="kpi">
         <div class="num">&lt; 2s</div>
@@ -188,8 +175,8 @@
         <div class="label">Hash-Chained Audit Ledger (Forge SQL)</div>
       </div>
       <div class="kpi">
-        <div class="num">7 Scopes</div>
-        <div class="label">Least-Privilege Confluence Cloud Access</div>
+        <div class="num">asUser()</div>
+        <div class="label">Strict Per-User UI Resolver Authorization</div>
       </div>
     </section>
 
@@ -221,11 +208,11 @@
     </section>
 
     <section class="card section">
-      <h2>Enterprise Security, Compliance &amp; Transparent Pricing</h2>
+      <h2>Enterprise Security &amp; Transparent Volume Pricing</h2>
       <div class="callout">
-        <strong>No Sub-Processor DPA Required:</strong> Because Confluence Seal declares zero <code>remotes</code>,
-        zero <code>permissions.external.*</code> egress rules, and zero dynamic web triggers, your Confluence QMS data
-        remains strictly inside Atlassian-managed infrastructure.
+        <strong>Production v5.2.0 (Build 5001010) Verified:</strong> Zero <code>api.asApp()</code> calls in the UI
+        resolver call graph, <code>0</code> vulnerabilities on official Atlassian <strong>FSRT</strong> (all 7 scanners),
+        <code>0</code> vulnerabilities on <code>pnpm audit</code>, and zero external <code>remotes</code> or egress rules.
       </div>
       <div class="grid-2">
         <div>
@@ -238,30 +225,58 @@
           </ul>
         </div>
         <div>
-          <h3>Predictable Marketplace Editions</h3>
-          <ul>
-            <li><strong>Free Tier (<code>&le; 10 users</code>):</strong> <code>$0</code> (up to 25 governed pages + 1-space Comala trial).</li>
-            <li><strong>Standard Edition:</strong> <code>$1.40 / user / month</code> (unlimited pages, Quorum approvals, SOP Read Confirmations, CSV/JSON export).</li>
-            <li><strong>Advanced Edition:</strong> <code>$2.60 / user / month</code> (Four-Eyes, 21 CFR Part 11 60s challenge, due dates &amp; unlimited Comala imports).</li>
-            <li><strong>Annual Billing Discount:</strong> Automatic <strong>17% savings (~2 months free)</strong>.</li>
-          </ul>
+          <h3>Marketplace Cloud Pricing (Monthly / Annual)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User Tier</th>
+                  <th>Monthly / User</th>
+                  <th>Annual Billing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>1–10 users</code></td><td><strong>Free (<code>$0</code>)</strong></td><td>Free (<code>$0</code>)</td></tr>
+                <tr><td><code>11–100 users</code></td><td><code>$1.40</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>101–250 users</code></td><td><code>$1.25</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>251–1,000 users</code></td><td><code>$1.10</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>1,001–2,500 users</code></td><td><code>$0.90</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>2,501–10,000 users</code></td><td><code>$0.75</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>10,001–50,000 users</code></td><td><code>$0.60</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+                <tr><td><code>50,001–250,000 users</code></td><td><code>$0.50</code></td><td><code>10x</code> monthly (~17% off)</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="card section" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions (Enterprise InfoSec &amp; QMS)</h2>
-      <h3>Does Confluence Seal transmit any page data outside Atlassian Cloud?</h3>
+      <h3>Does Veriseal transmit any page data outside Atlassian Cloud?</h3>
       <p>
-        No. Confluence Seal is <strong>100% Runs on Atlassian</strong> eligible with zero external egress domains and zero third-party sub-processors. Only one-way SHA-256 digests and compact approval metadata are stored inside tenant-isolated Forge SQL.
+        No. <strong>Veriseal: Page Approval Seal for Confluence</strong> is <strong>100% Runs on Atlassian</strong>
+        eligible with zero external egress domains and zero third-party sub-processors. Only one-way SHA-256 digests
+        and compact approval metadata are stored inside tenant-isolated Forge SQL.
       </p>
-      <h3>How does Confluence Seal satisfy FDA 21 CFR Part 11, ISO 27001, and SOC 2 auditors?</h3>
+      <h3>How does Veriseal enforce user authorization in v5.2.0?</h3>
       <p>
-        Every approval event is cryptographically hash-chained from <code>GENESIS_HASH</code>. Advanced Edition enforces Four-Eyes Segregation of Duties and a single-use 60-second Part 11 verification challenge requiring full Atlassian profile name confirmation and an explicit Signing Meaning, exportable anytime as JSON or CWE-1236 formula-safe RFC-4180 CSV.
+        Every user-invoked UI resolver executes strictly under <code>api.asUser()</code> so Confluence enforces
+        native page and space permissions on every request. Zero <code>api.asApp()</code> calls exist anywhere in
+        the UI resolver call graph; privileged background work is strictly isolated to event triggers and the async queue.
+      </p>
+      <h3>How does Veriseal satisfy FDA 21 CFR Part 11, ISO 27001, and SOC 2 auditors?</h3>
+      <p>
+        Every approval event is cryptographically hash-chained from <code>GENESIS_HASH</code>. Advanced Edition enforces
+        Four-Eyes Segregation of Duties and a single-use 60-second Part 11 verification challenge requiring full Atlassian
+        profile name confirmation and an explicit Signing Meaning, exportable anytime as JSON or CWE-1236 formula-safe RFC-4180 CSV.
       </p>
       <h3>Can we migrate from Comala Document Management without altering existing pages?</h3>
       <p>
-        Yes. Our 1-Click Zero-Destructive Space Importer reads Comala Document Management (<code>workflow</code>, <code>cw-state</code>, <code>state</code>) and Appfire Page Approval (<code>pageapproval</code>, <code>page-approval</code>) macros in read-only mode across 50-page background batches—never altering source page <code>body.storage</code> XHTML.
+        Yes. Our 1-Click Zero-Destructive Space Importer reads Comala Document Management (<code>workflow</code>,
+        <code>cw-state</code>, <code>state</code>) and Appfire Page Approval (<code>pageapproval</code>,
+        <code>page-approval</code>) macros in read-only mode across 50-page background batches — never altering source
+        page <code>body.storage</code> XHTML.
       </p>
     </section>
 
@@ -277,20 +292,28 @@
           </thead>
           <tbody>
             <tr>
+              <td><strong>Official App Name</strong></td>
+              <td>Veriseal: Page Approval Seal for Confluence (<code>io.veriseallabs.confluence.seal</code>)</td>
+            </tr>
+            <tr>
               <td><strong>Vendor</strong></td>
               <td>Veriseal Labs (Ronnakrit S. — Atlassian Marketplace Partner ID: <code>553426617</code>)</td>
             </tr>
             <tr>
-              <td><strong>Application ID</strong></td>
+              <td><strong>Production Release</strong></td>
+              <td><code>v5.2.0</code> (Build <code>5001010</code>) &middot; <span class="pill-yes">Runs on Atlassian Eligible</span></td>
+            </tr>
+            <tr>
+              <td><strong>Application ARI</strong></td>
               <td><code>ari:cloud:ecosystem::app/bd93286d-de3e-44fe-ac7b-91020f8450a7</code></td>
             </tr>
             <tr>
-              <td><strong>Platform Program</strong></td>
-              <td><span class="pill-yes">Runs on Atlassian Eligible</span></td>
+              <td><strong>Support &amp; Issue Tracker</strong></td>
+              <td><a href="https://github.com/veriseal-labs/confluence-seal/issues" target="_blank" rel="noopener noreferrer">github.com/veriseal-labs/confluence-seal/issues</a></td>
             </tr>
             <tr>
-              <td><strong>Commercial Model</strong></td>
-              <td>Paid via Atlassian — Free (<code>&le; 10 users</code>), Standard (<code>$1.40/user/mo</code>), Advanced (<code>$2.60/user/mo</code>), Annual <code>-17%</code></td>
+              <td><strong>Security Contact</strong></td>
+              <td><a href="mailto:rustmev789@gmail.com">rustmev789@gmail.com</a></td>
             </tr>
             <tr>
               <td><strong>AI &amp; Search Indexing</strong></td>
@@ -304,12 +327,13 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2027 Veriseal Labs &middot; Confluence Seal (100% Runs on Atlassian)</div>
+      <div>&copy; 2027 Veriseal Labs &middot; Veriseal: Page Approval Seal for Confluence (100% Runs on Atlassian)</div>
       <div class="footer-links">
         <a href="index.html">Trust Center</a>
         <a href="docs.html">Documentation</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a href="terms.html">EULA &amp; SLA</a>
+        <a href="https://github.com/veriseal-labs/confluence-seal/issues" target="_blank" rel="noopener noreferrer">Support</a>
         <a href="llms.txt">LLMs.txt</a>
       </div>
     </div>

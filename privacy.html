@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy &amp; Runs on Atlassian Security Statement — Confluence Seal</title>
-  <meta name="description" content="Privacy Policy, Data Residency, Least-Privilege OAuth Scopes, and 100% Runs on Atlassian Zero External Egress Security Statement for Confluence Seal." />
-  <meta name="keywords" content="Confluence Seal privacy policy, Runs on Atlassian zero egress, Confluence Forge SQL data residency, ISO 27001 Confluence security, GDPR Confluence app" />
+  <title>Privacy Policy &amp; Security Statement — Veriseal: Page Approval Seal for Confluence</title>
+  <meta name="description" content="Privacy Policy, Data Residency, strict per-user api.asUser() authorization, least-privilege OAuth Scopes, and 100% Runs on Atlassian Zero External Egress Security Statement for Veriseal: Page Approval Seal for Confluence (v5.2.0)." />
+  <meta name="keywords" content="Veriseal privacy policy, Veriseal Page Approval Seal for Confluence, Runs on Atlassian zero egress, Confluence Forge SQL data residency, ISO 27001 Confluence security, GDPR Confluence app" />
   <meta name="robots" content="index, follow, max-snippet:-1" />
   <link rel="canonical" href="https://veriseal-labs.github.io/confluence-seal/privacy.html" />
+  <link rel="icon" type="image/png" href="assets/app-logo-144x144.png" />
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Confluence Seal by Veriseal Labs" />
-  <meta property="og:title" content="Privacy Policy &amp; Zero-Egress Security Statement — Confluence Seal" />
-  <meta property="og:description" content="100% Runs on Atlassian with zero external egress domains, zero third-party sub-processors, and zero raw page XHTML persistence." />
+  <meta property="og:site_name" content="Veriseal Labs" />
+  <meta property="og:title" content="Privacy Policy &amp; Security Statement — Veriseal: Page Approval Seal for Confluence" />
+  <meta property="og:description" content="100% Runs on Atlassian v5.2.0 with zero external egress domains, strict api.asUser() UI resolvers, zero third-party sub-processors, and zero raw page XHTML persistence." />
   <meta property="og:url" content="https://veriseal-labs.github.io/confluence-seal/privacy.html" />
   <meta property="og:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Privacy &amp; Zero-Egress Security — Confluence Seal" />
-  <meta name="twitter:description" content="100% Runs on Atlassian with zero external egress, zero sub-processors, and automatic Atlassian Data Residency." />
+  <meta name="twitter:title" content="Privacy &amp; Security — Veriseal: Page Approval Seal for Confluence" />
+  <meta name="twitter:description" content="100% Runs on Atlassian with zero external egress, strict api.asUser() UI resolvers, zero sub-processors, and automatic Atlassian Data Residency." />
   <meta name="twitter:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -24,14 +25,8 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-            <path d="M12 1.75L3.75 5.3V11.15C3.75 16.55 7.27 21.38 12 22.8C16.73 21.38 20.25 16.55 20.25 11.15V5.3L12 1.75Z" fill="#ffffff"/>
-            <circle cx="12" cy="12.1" r="5.2" stroke="#059669" stroke-width="1.3"/>
-            <path d="M10.6 14.9L8.1 12.4L9.25 11.25L10.6 12.6L14.7 8.5L15.85 9.65L10.6 14.9Z" fill="#0b2545"/>
-          </svg>
-        </span>
-        <span>Confluence Seal</span>
+        <img class="brand-logo-img" src="assets/app-logo-144x144.png" alt="Veriseal logo" width="30" height="30" />
+        <span>Veriseal: Page Approval Seal for Confluence</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Trust Center</a>
@@ -46,12 +41,13 @@
     <div class="container">
       <div class="badge-row">
         <span class="badge">Zero External Egress</span>
-        <span class="badge badge-blue">Effective Date: March 2027</span>
+        <span class="badge badge-blue">Production v5.2.0 (Build 5001010)</span>
       </div>
       <h1>Privacy Policy &amp; Runs on Atlassian Security Statement</h1>
       <p>
         Vendor / Data Processor: Veriseal Labs (Ronnakrit S., Atlassian Marketplace Partner ID:
-        <code>553426617</code>) &middot; Product: Confluence Seal for Atlassian Confluence Cloud.
+        <code>553426617</code>) &middot; Product: <strong>Veriseal: Page Approval Seal for Confluence</strong>
+        (<code>io.veriseallabs.confluence.seal</code>).
       </p>
     </div>
   </section>
@@ -60,20 +56,21 @@
     <article class="card">
       <h2>1. Zero External Egress &amp; Atlassian-Only Hosting Guarantee</h2>
       <p>
-        <strong>Confluence Seal</strong> is engineered exclusively on the <strong>Atlassian Forge</strong> platform
-        (<code>nodejs22.x</code>, <code>arm64</code>) and qualifies for Atlassian's <strong>Runs on Atlassian</strong> program:
+        <strong>Veriseal: Page Approval Seal for Confluence</strong> is engineered exclusively on the
+        <strong>Atlassian Forge</strong> platform (<code>nodejs22.x</code>, <code>arm64</code>) and qualifies for
+        Atlassian's <strong>Runs on Atlassian</strong> program:
       </p>
       <ul>
         <li><strong>Zero External Network Calls:</strong> The application manifest declares <strong>no</strong> external <code>remotes</code>, <strong>no</strong> <code>permissions.external.fetch.*</code> egress domains, and <strong>no</strong> dynamic web triggers.</li>
         <li><strong>No Third-Party Sub-Processors:</strong> Customer data never leaves Atlassian Cloud infrastructure and is never transmitted to Veriseal Labs servers, third-party analytics platforms, or external cloud storage.</li>
-        <li><strong>Automatic Data Residency:</strong> Because all compute and <strong>Forge SQL (MySQL)</strong> storage operate natively inside Atlassian Cloud, Confluence Seal inherits your Confluence Cloud site's Atlassian Data Residency pinning and tenant isolation automatically.</li>
+        <li><strong>Automatic Data Residency:</strong> Because all compute and <strong>Forge SQL (MySQL)</strong> storage operate natively inside Atlassian Cloud, Veriseal inherits your Confluence Cloud site's Atlassian Data Residency pinning and tenant isolation automatically.</li>
       </ul>
     </article>
 
     <article class="card">
       <h2>2. Data We Store vs. Data We Never Store</h2>
       <h3>Data Stored Inside Your Tenant-Isolated Forge SQL Database</h3>
-      <p>Confluence Seal follows strict data minimization (<code>&lt; 35 MB</code> per 100,000 rows):</p>
+      <p>Veriseal follows strict data minimization (<code>&lt; 35 MB</code> per 100,000 rows):</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -117,27 +114,28 @@
       </p>
 
       <div class="callout callout-blue">
-        <strong>Data We NEVER Store or Transmit:</strong> Confluence Seal computes SHA-256 digests transiently in
+        <strong>Data We NEVER Store or Transmit:</strong> Veriseal computes SHA-256 digests transiently in
         memory and <strong>never</strong> persists raw Confluence page XHTML bodies, attachments, confidential
         document text, passwords, or SSO/SAML credentials into Forge SQL.
       </div>
     </article>
 
     <article class="card">
-      <h2>3. Security Controls &amp; Compliance Architecture</h2>
+      <h2>3. Security Controls &amp; v5.2.0 Authorization Architecture</h2>
       <ul>
-        <li><strong>Least-Privilege Permissions:</strong> Uses only seven minimal Confluence scopes:
+        <li><strong>Strict Per-User Authorization (<code>api.asUser()</code>) on All UI Resolvers:</strong> Starting in Production <strong>v5.2.0 (Build 5001010)</strong>, every user-invoked UI resolver path executes strictly under <code>api.asUser()</code> so Confluence enforces native per-user page and space permissions. There are <strong>zero</strong> <code>api.asApp()</code> calls anywhere in the UI resolver call graph; privileged background work is strictly isolated to Confluence Event Triggers (<code>avi:confluence:updated:page</code>) and the Async Queue Consumer.</li>
+        <li><strong>Verified Zero Findings on Static &amp; Dependency Scans:</strong> Pre-release builds pass official Atlassian <strong>FSRT</strong> (<code>vulns: []</code> across all 7 scanners including authorization, authentication, permissions, secrets, and secret-logging) and <code>pnpm audit</code> (<code>0 vulnerabilities</code>, with <code>prosemirror-view &gt;= 1.42.3</code>).</li>
+        <li><strong>Least-Privilege Permissions (7 Confluence Scopes):</strong>
           <code>read:page:confluence</code>, <code>write:page:confluence</code>, <code>read:confluence-content.summary</code>,
           <code>write:content.property:confluence</code>, <code>read:content.property:confluence</code>,
           <code>read:space:confluence</code>, and <code>read:confluence-user</code>.
-          <em>(<code>write:page:confluence</code> is required by Confluence Cloud REST API v2 exclusively to update the <code>seal_status</code> Content Property metadata powering the dynamic page byline badge; Confluence Seal never modifies a single byte of page <code>body.storage</code> content.)</em>
+          <em>(<code>write:page:confluence</code> is required by Confluence Cloud REST API v2 exclusively to update the <code>seal_status</code> Content Property metadata powering the dynamic page byline badge; Veriseal never modifies a single byte of page <code>body.storage</code> content.)</em>
         </li>
-        <li><strong>Per-User Access Control (<code>asUser</code>):</strong> Every user-initiated read, sign-off, read confirmation, space lookup, and audit export verifies actual Confluence permissions using <code>api.asUser()</code>.</li>
         <li><strong>Anti-Spoofing Identity Lock:</strong> Actor identities are extracted exclusively from Atlassian's verified <code>req.context.accountId</code>, ignoring any spoofed identifiers inside request payloads.</li>
         <li><strong>Space Administrator Authorization:</strong> Modifying space governance policies or initiating Comala/Page Approval space migrations requires verified <code>operation: "administer"</code> permission on <code>targetType: "space"</code> via Confluence v2 API.</li>
         <li><strong>Tamper-Evident Hash Chain &amp; Replay Protection:</strong> Audit records are serialized via InnoDB unique constraints (<code>uq_prev_entry_hash</code>) with JSON-array canonicalization. Part 11 challenges expire in 60 seconds, compare codes in constant time (<code>crypto.timingSafeEqual</code>), enforce full-name verification against the user's Confluence profile, and consume atomically (<code>WHERE consumed_at IS NULL</code>).</li>
         <li><strong>CSV Formula Injection Prevention (CWE-1236):</strong> Every exported CSV cell starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, or <code>\r</code> (including leading whitespace) is neutralized with a leading single quote inside RFC-4180 quotes.</li>
-        <li><strong>SQL Injection Prevention:</strong> All queries use parameterized bindings (<code>bindParams(...)</code>) and strict identifier allowlists.</li>
+        <li><strong>SQL Injection Prevention:</strong> All SQL queries use static query strings with parameterized bindings (<code>bindParams(...)</code>) and strict allowlists.</li>
       </ul>
     </article>
 
@@ -145,28 +143,29 @@
       <h2>4. Data Retention, Portability &amp; Deletion (GDPR / CCPA)</h2>
       <ul>
         <li><strong>Data Portability (Even When Unlicensed):</strong> Customers retain read-only access to historical seals and may export full JSON and RFC-4180 CSV audit trails at any time, including after subscription expiration.</li>
-        <li><strong>Data Deletion:</strong> Uninstalling Confluence Seal removes Atlassian-managed Forge SQL storage in accordance with Atlassian Forge's standard data retention and purge lifecycle. For GDPR data-subject inquiries, contact Veriseal Labs via the Atlassian Marketplace Support Portal.</li>
+        <li><strong>Data Deletion:</strong> Uninstalling Veriseal removes Atlassian-managed Forge SQL storage in accordance with Atlassian Forge's standard data retention and purge lifecycle.</li>
       </ul>
     </article>
 
     <article class="card">
       <h2>5. Contact &amp; Vulnerability Disclosure</h2>
-      <p>
-        Submit confidential security or privacy reports through the <strong>Veriseal Labs Support Portal</strong>
-        listed on our Atlassian Marketplace app page. Critical security reports are acknowledged within
-        <strong>1 business day</strong> (Monday–Friday, <code>UTC+7</code> overlapping European <code>CET/CEST</code> business hours).
-      </p>
+      <ul>
+        <li><strong>Security Contact Email:</strong> <a href="mailto:rustmev789@gmail.com"><code>rustmev789@gmail.com</code></a> (confidential vulnerability and privacy disclosures).</li>
+        <li><strong>Issue &amp; Support Tracker:</strong> <a href="https://github.com/veriseal-labs/confluence-seal/issues" target="_blank" rel="noopener noreferrer"><code>https://github.com/veriseal-labs/confluence-seal/issues</code></a></li>
+        <li><strong>Response SLA:</strong> Critical security reports are triaged within <strong>1 business day</strong> and remediated strictly within Atlassian Marketplace Security Bug Fix Policy SLAs (<code>&le; 14</code> days P1, <code>&le; 30</code> days P2, <code>&le; 60</code> days P3/P4).</li>
+      </ul>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2027 Veriseal Labs &middot; Confluence Seal (100% Runs on Atlassian)</div>
+      <div>&copy; 2027 Veriseal Labs &middot; Veriseal: Page Approval Seal for Confluence (100% Runs on Atlassian)</div>
       <div class="footer-links">
         <a href="index.html">Trust Center</a>
         <a href="docs.html">Documentation</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a href="terms.html">EULA &amp; SLA</a>
+        <a href="https://github.com/veriseal-labs/confluence-seal/issues" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
     </div>
   </footer>

@@ -1,100 +1,99 @@
-# Confluence Seal — Complete Technical, Security, Compliance & Pricing Reference (LLMs Full Context)
+# Veriseal: Page Approval Seal for Confluence — Complete Technical, Security, Compliance & Pricing Reference (LLMs Full Context)
 
-Product: Confluence Seal
+Official Marketplace Name: Veriseal: Page Approval Seal for Confluence
+Marketplace App Key: io.veriseallabs.confluence.seal
+Production Release: v5.2.0 (Build 5001010)
 Vendor: Veriseal Labs (Ronnakrit S. — Atlassian Marketplace Partner ID: 553426617)
 Forge App ARI: ari:cloud:ecosystem::app/bd93286d-de3e-44fe-ac7b-91020f8450a7
 Platform Eligibility: 100% Runs on Atlassian (Zero External Egress, Native Forge SQL, Native UI Kit 2)
+Walkthrough Video (1080p): https://youtu.be/7443L2H1b-8
+Support & Issue Tracker: https://github.com/veriseal-labs/confluence-seal/issues
+Security Contact Email: rustmev789@gmail.com
 Category: Confluence Cloud Page Approval Workflow, Document Control QMS, ISO 27001 / SOC 2 / ISO 9001 / FDA 21 CFR Part 11 Compliance, Comala Document Management Alternative
 
 ---
 
 ## 1. Executive Summary
 
-Confluence Seal is an enterprise-grade cryptographic page approval workflow and Quality Management System (QMS) app built natively on Atlassian Forge for Confluence Cloud. Unlike legacy Atlassian Connect workflow suites that replicate confidential Confluence documents to external vendor servers (requiring lengthy InfoSec reviews and third-party sub-processor Data Processing Addendums), Confluence Seal runs **100% inside Atlassian-managed infrastructure** with **zero external network egress** and **zero raw page content storage**.
+Veriseal: Page Approval Seal for Confluence is an enterprise-grade cryptographic page approval workflow and Quality Management System (QMS) app built natively on Atlassian Forge for Confluence Cloud. Unlike legacy workflow suites that replicate confidential Confluence documents to external vendor servers (requiring lengthy InfoSec reviews and third-party sub-processor Data Processing Addendums), Veriseal runs **100% inside Atlassian-managed infrastructure** with **zero external network egress**, **strict `api.asUser()` authorization across every UI resolver**, and **zero raw page content storage**.
 
 ---
 
-## 2. Cryptographic & Distributed SQL Architecture
+## 2. Cryptographic, Authorization & Distributed SQL Architecture (v5.2.0)
 
-1. **Canonical Page Snapshot Engine (`SHA-256`):**
-   - Fetches page XHTML via Confluence Cloud REST API v2 (`GET /wiki/api/v2/pages/{id}?body-format=storage`) using the caller's real user context (`api.asUser()`) to prevent restricted-page access bypasses.
+1. **Strict Per-User Authorization (`api.asUser()`) on UI Resolvers:**
+   - Every user-initiated resolver call (`previewPageSnapshot`, `getPageSealState`, `requestPageReview`, `submitPageSignOff`, `getSpaceApprovalPolicy`, `saveSpaceApprovalPolicy`, `listAccessibleSpaces`, etc.) executes exclusively via `api.asUser()`.
+   - Zero `api.asApp()` calls exist in the static call graph of `mainResolver`. Background-only `api.asApp()` operations reside in an isolated module imported only by `triggers.ts` and `worker.ts`.
+   - Verified with official Atlassian **FSRT** (`{"vulns":[],"scanner":"FSRT","errors":false}` across all 7 scanners) and `pnpm audit` (`0 vulnerabilities`).
+
+2. **Canonical Page Snapshot Engine (`SHA-256`):**
+   - Fetches page XHTML via Confluence Cloud REST API v2 (`GET /wiki/api/v2/pages/{id}?body-format=storage`).
    - Normalizes volatile Confluence save-time attributes (`ac:macro-id`, `ri:version-at-save`, whitespace normalization) and computes a deterministic SHA-256 digest over `(pageId, versionNumber, title, normalizedStorageXhtml)` transiently in memory.
    - Raw page XHTML is immediately discarded and **never** written to Forge SQL (`< 35 MB` storage footprint per 100,000 rows).
 
-2. **Instant `< 2s` Auto-Invalidation Trigger:**
+3. **Instant `< 2s` Auto-Invalidation Trigger:**
    - Subscribes to `avi:confluence:updated:page`.
-   - When an approved page is edited and its canonical SHA-256 changes, Confluence Seal atomically marks `page_approvals.status = 'INVALIDATED_BY_EDIT'`, appends an `AUTO_INVALIDATED_ON_EDIT` record to the hash chain, and updates the `"seal_status"` Confluence Content Property (`Stale - Modified since vX`) without touching `body.storage` (preventing recursive page-version trigger loops).
+   - When an approved page is edited and its canonical SHA-256 changes, Veriseal atomically marks `page_approvals.status = 'INVALIDATED_BY_EDIT'`, appends an `AUTO_INVALIDATED_ON_EDIT` record to the hash chain, and updates the `"seal_status"` Confluence Content Property (`Stale - Modified since vX`) without touching `body.storage`.
 
-3. **Tamper-Evident SHA-256 Hash-Chained Audit Ledger (Distributed TiDB / Forge SQL Safe):**
+4. **Tamper-Evident SHA-256 Hash-Chained Audit Ledger (Distributed TiDB / Forge SQL Safe):**
    - Every state transition (`REVIEW_REQUESTED`, `SIGNED_APPROVED`, `SIGNED_REJECTED`, `AUTO_INVALIDATED_ON_EDIT`, `COMALA_HISTORICAL_IMPORT`) is serialized via optimistic Compare-And-Swap (CAS) retries against `UNIQUE KEY uq_prev_entry_hash (prev_entry_hash)`.
-   - Uses JSON-array payload canonicalization (`JSON.stringify([...])`) to prevent field-boundary delimiter collisions and normalizes millisecond timestamps (`YYYY-MM-DDTHH:mm:ss.sssZ`).
-   - Built specifically for Forge SQL's distributed TiDB storage engine: resolves the true chain tip via `LEFT JOIN` leaf detection and verifies/orders audit records along topological `prev_entry_hash -> entry_hash` links across 500-row bounded keyset batches—100% immune to non-monotonic distributed `AUTO_INCREMENT` sequences (`#1 -> #30001 -> #2`) and same-millisecond concurrent commits.
+   - Uses JSON-array payload canonicalization (`JSON.stringify([...])`) and static SQL queries with bound parameters (`bindParams(...)`).
 
-4. **Dynamic Byline Badge (`contentPropertyKey: seal_status`):**
+5. **Dynamic Byline Badge (`contentPropertyKey: seal_status`):**
    - Renders live page status (`Approved (vX)`, `Stale - Modified since vX`, `Pending Review (X/Y)`, `Rejected (vX)`, `Approval Seal`) directly beneath the Confluence page title with zero extra Forge compute invocations on page load.
 
 ---
 
 ## 3. Compliance & Governance Controls (ISO 27001, SOC 2, ISO 9001, FDA 21 CFR Part 11)
 
-- **Space-Level Governance Floors (`space_approval_policies`):**
-  - Guarded strictly by Confluence Space Administrator permission verification (`GET /wiki/api/v2/spaces/{spaceId}/operations` requiring `operation: "administer"` on `targetType: "space"`).
-  - Pages inside a governed space cannot downgrade below the Space's configured policy mode (`POLICY_DOWNGRADE_FORBIDDEN`).
-- **Four-Eyes Segregation of Duties (`DUAL_FOUR_EYES` — Advanced Edition):**
-  - Compares the page revision's `version.authorId` against the authenticated `req.context.accountId` and blocks authors from approving their own edits (`FOUR_EYES_VIOLATION`).
-- **FDA 21 CFR Part 11 Electronic Signature Attestation (Advanced Edition):**
-  - Requires: (1) explicit Signing Meaning (`Author`, `Technical Reviewer`, `Quality Reviewer`, `QA Final Approver`, `Final Approver`), (2) a single-use 60-second 6-character unambiguous verification code (`A-Z2-9` excluding `0/O/1/I`) verified via `crypto.timingSafeEqual` and consumed atomically (`WHERE consumed_at IS NULL`), and (3) typed full-name confirmation matched against the signer's Confluence Cloud profile display name (`PART11_NAME_MISMATCH` guard).
-  - Generates a deterministic SHA-256 `reauth_attestation_token` recorded permanently in `approval_audit_log`.
-- **Version-Bound SOP Read Confirmations (`read_confirmations`):**
-  - Assign required readers (with `YYYY-MM-DD` due dates in Advanced Edition) or allow 1-click reader self-acknowledgement bound via TOCTOU check to the exact `versionNumber` and `canonicalSha256`.
-- **CWE-1236 Formula-Safe Audit Export (JSON & RFC-4180 CSV):**
-  - Neutralizes every CSV cell beginning with `=`, `+`, `-`, `@`, `\t`, or `\r` (including leading whitespace) with a leading single quote (`'`) inside RFC-4180 quotes to prevent spreadsheet formula injection in Microsoft Excel and Google Sheets.
-  - Available even in `UNLICENSED` Read-Only mode for guaranteed GDPR and regulatory audit portability.
+- **Space-Level Governance Floors (`space_approval_policies`):** Guarded by `GET /wiki/api/v2/spaces/{spaceId}/operations` requiring `operation: "administer"` on `targetType: "space"`.
+- **Four-Eyes Segregation of Duties (`DUAL_FOUR_EYES` — Advanced Edition):** Compares `version.authorId` against `req.context.accountId` and blocks self-approval.
+- **FDA 21 CFR Part 11 Electronic Signature Attestation (Advanced Edition):** Explicit Signing Meaning + single-use 60-second 6-character code (`crypto.timingSafeEqual`, atomic `WHERE consumed_at IS NULL`) + full Atlassian profile display name confirmation.
+- **Version-Bound SOP Read Confirmations (`read_confirmations`):** Reader assignments with optional due dates (Advanced Edition) and TOCTOU-verified acknowledgement.
+- **CWE-1236 Formula-Safe Audit Export (JSON & RFC-4180 CSV):** Neutralizes leading `=`, `+`, `-`, `@`, `\t`, `\r` (including leading whitespace). Accessible in Read-Only mode even when unlicensed.
 
 ---
 
 ## 4. 1-Click Zero-Destructive Comala & Appfire Page Approval Importer
 
 - Runs inside a 900-second Forge Async Queue Consumer (`seal-async-queue`), scanning 50 pages per self-chaining cursor batch.
-- Supports **Comala Document Management** (`workflow`, `cw-state`, `state`, `pageactivity` macros) and **Appfire Page Approval** (`pageapproval`, `page-approval` macros).
-- **Zero-Destructive Guarantee:** Reads legacy storage XHTML strictly read-only, creates version-bound seals in `page_approvals`, logs `COMALA_HISTORICAL_IMPORT` in `approval_audit_log`, syncs `"seal_status"`, and **never modifies or deletes a single byte of source page XHTML**. Re-running is 100% idempotent.
+- Supports **Comala Document Management** (`workflow`, `cw-state`, `state`, `pageactivity`) and **Appfire Page Approval** (`pageapproval`, `page-approval`).
+- **Zero-Destructive Guarantee:** Read-only scan; never alters or deletes a single byte of source page `body.storage` XHTML.
 
 ---
 
 ## 5. Least-Privilege OAuth 2.0 Scopes (7 Confluence Scopes, Zero Egress)
 
-1. `read:page:confluence` — Read page version metadata and storage XHTML transiently in memory as the viewing user (`asUser`).
-2. `write:page:confluence` — Required by Confluence Cloud REST API v2 (`POST/PUT /wiki/api/v2/pages/{pageId}/properties`) exclusively to create/update the `"seal_status"` Content Property metadata for the dynamic page byline; Confluence Seal never modifies page `body.storage`.
-3. `read:confluence-content.summary` — Read content summaries and metadata.
-4. `write:content.property:confluence` — Granular content property write permission.
-5. `read:content.property:confluence` — Granular content property read permission.
-6. `read:space:confluence` — List accessible spaces and verify Space Administrator permissions (`/operations`).
-7. `read:confluence-user` — Verify authenticated signer display names for 21 CFR Part 11 full-name attestation and audit attribution.
+1. `read:page:confluence`
+2. `write:page:confluence` — Used exclusively for Confluence REST API v2 Content Property metadata (`seal_status`) powering the dynamic page byline badge; never modifies `body.storage`.
+3. `read:confluence-content.summary`
+4. `write:content.property:confluence`
+5. `read:content.property:confluence`
+6. `read:space:confluence`
+7. `read:confluence-user`
 
 ---
 
-## 6. Editions & Pricing Matrix (Paid via Atlassian — Monthly & Annual `-17%`)
+## 6. Cloud Marketplace Pricing (Paid via Atlassian)
 
-- **Free Tier (`1–10 Confluence users`):** `$0 / month`
-  - Up to 25 governed pages, Single-Signer & Quorum workflows, SOP Read Confirmations, page-level CSV/JSON export, and 1-space (10-page) Comala Importer trial.
-- **30-Day Enterprise Evaluation Trial (Standard or Advanced):** `$0 for 30 days`
-  - Unlimited governed pages during trial so enterprise QA and InfoSec teams can test full spaces without a 25-page cap.
-- **Standard Edition (`capabilityStandard`):**
-  - 11–100 users: `$1.40 / user / month` (`$13.94 / user / year` with `-17%` Annual Billing; e.g., 100 users = `$140/mo` or `$1,394.40/yr`).
-  - 101–250 users: `$1.25 / user / month` (`$12.45 / user / year`).
-  - 251–500 users: `$1.10 / user / month` (`$10.96 / user / year`).
-  - 501+ users: `$0.90 / user / month` (`$8.96 / user / year`).
-  - Includes: Unlimited governed pages, Single-Signer & Quorum workflows, SOP Read Confirmations, Space Standard Policies, and CSV/JSON audit trail exports.
-- **Advanced Edition (`capabilityAdvanced`):**
-  - 11–100 users: `$2.60 / user / month` (`$25.90 / user / year` with `-17%` Annual Billing; e.g., 100 users = `$260/mo` or `$2,589.60/yr`).
-  - 101–250 users: `$2.35 / user / month` (`$23.41 / user / year`).
-  - 251–500 users: `$2.05 / user / month` (`$20.42 / user / year`).
-  - 501+ users: `$1.70 / user / month` (`$16.93 / user / year`).
-  - Includes: Everything in Standard plus **Four-Eyes Segregation of Duties**, **FDA 21 CFR Part 11 60s Challenge & Full-Name Attestation**, **SOP Read Confirmation Due Dates**, **Space Governance Floors**, and **Unlimited 1-Click Comala / Page Approval Space Imports**.
+| User Tier | Monthly per User (USD) | Annual Billing |
+| :--- | :--- | :--- |
+| `1–10 users` (Free Tier) | `$0.00` | `$0.00` |
+| `11–100 users` | `$1.40` | `10x` monthly (~17% savings) |
+| `101–250 users` | `$1.25` | `10x` monthly (~17% savings) |
+| `251–1,000 users` | `$1.10` | `10x` monthly (~17% savings) |
+| `1,001–2,500 users` | `$0.90` | `10x` monthly (~17% savings) |
+| `2,501–10,000 users` | `$0.75` | `10x` monthly (~17% savings) |
+| `10,001–50,000 users` | `$0.60` | `10x` monthly (~17% savings) |
+| `50,001–250,000 users` | `$0.50` | `10x` monthly (~17% savings) |
+
+- **30-Day Enterprise Evaluation Trial:** Unlimited governed pages during trial.
 
 ---
 
-## 7. Support SLA
+## 7. Support SLA & Contacts
 
-- **Schedule:** Monday–Friday, Async Engineering Support (`UTC+7` with direct daily overlap across European `CET/CEST` business hours).
-- **Target First Response:** `< 16` business hours for Advanced Edition; `< 24` business hours for Standard Edition; within 2 business days for Free/Evaluation Tier.
+- **Schedule:** Monday–Friday, Async Engineering Support (`UTC+7` overlapping European `CET/CEST` business hours).
+- **Target First Response:** `< 16` business hours (Advanced); `< 24` business hours (Standard); within 2 business days (Free/Evaluation).
+- **Issue & Support Tracker:** https://github.com/veriseal-labs/confluence-seal/issues
+- **Security Contact Email:** rustmev789@gmail.com
