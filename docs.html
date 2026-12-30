@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation, Pricing &amp; Comala Migration Guide — Confluence Seal</title>
+  <meta name="description" content="5-minute Quickstart, Standard ($1.40/user/mo) vs Advanced ($2.60/user/mo) Editions matrix, FDA 21 CFR Part 11 challenge workflow, Four-Eyes review, SOP read confirmations, and 1-Click Comala Importer guide." />
+  <meta name="keywords" content="Confluence Seal documentation, Confluence page approval quickstart, 21 CFR Part 11 Confluence guide, Four-Eyes approval Confluence, SOP read confirmations Confluence, Comala Document Management migration guide" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://veriseal-labs.github.io/confluence-seal/docs.html" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Confluence Seal by Veriseal Labs" />
+  <meta property="og:title" content="Documentation, Editions Pricing &amp; 1-Click Comala Importer — Confluence Seal" />
+  <meta property="og:description" content="Configure Space governance floors, Four-Eyes review, 21 CFR Part 11 e-signatures, SOP read confirmations, and zero-destructive Comala migration in 5 minutes." />
+  <meta property="og:url" content="https://veriseal-labs.github.io/confluence-seal/docs.html" />
+  <meta property="og:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Confluence Seal Documentation &amp; Editions Guide" />
+  <meta name="twitter:description" content="5-minute setup guide for SHA-256 Confluence page approvals, Four-Eyes review, 21 CFR Part 11, SOP read confirmations, and Comala migration." />
+  <meta name="twitter:image" content="https://veriseal-labs.github.io/confluence-seal/assets/marketplace-banner-1120x548.png" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Schema.org Structured Data (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Confluence Seal",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Atlassian Confluence Cloud",
+        "url": "https://veriseal-labs.github.io/confluence-seal/docs.html",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Tier (<= 10 Users)",
+            "price": "0.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Standard Edition ($1.40/user/mo, -17% Annual)",
+            "price": "1.40",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Advanced Edition ($2.60/user/mo, -17% Annual)",
+            "price": "2.60",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when an approved Confluence page is edited?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Within 2 seconds of a semantic page edit, Confluence Seal's avi:confluence:updated:page trigger recalculates the canonical SHA-256 digest, transitions the page byline badge from Approved (vX) to Stale - Modified since vX, updates page_approvals to INVALIDATED_BY_EDIT, and appends an AUTO_INVALIDATED_ON_EDIT record to the SHA-256 hash chain."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are 30-day Enterprise Evaluation Trials limited to 25 pages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The 25-page ceiling applies strictly to the permanent Free Tier (<= 10 users). All 30-day Marketplace Evaluation Trials of Standard or Advanced Edition run with unlimited governed pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we still export audit logs if our subscription expires?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlicensed or expired instances enter graceful Read-Only mode: new approvals and policy changes pause, while historical approval badges and full JSON / RFC-4180 CSV audit exports remain 100% accessible."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M12 1.75L3.75 5.3V11.15C3.75 16.55 7.27 21.38 12 22.8C16.73 21.38 20.25 16.55 20.25 11.15V5.3L12 1.75Z" fill="#ffffff"/>
+            <circle cx="12" cy="12.1" r="5.2" stroke="#059669" stroke-width="1.3"/>
+            <path d="M10.6 14.9L8.1 12.4L9.25 11.25L10.6 12.6L14.7 8.5L15.85 9.65L10.6 14.9Z" fill="#0b2545"/>
+          </svg>
+        </span>
+        <span>Confluence Seal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Trust Center</a>
+        <a class="active" href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA &amp; SLA</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero hero-compact">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">5-Minute Setup</span>
+        <span class="badge badge-blue">Admin, QA &amp; Auditor Guide</span>
+      </div>
+      <h1>Confluence Seal Documentation &amp; Quickstart</h1>
+      <p>
+        Configure Space-level governance policies, enforce Four-Eyes &amp; FDA 21 CFR Part 11 signatures,
+        track SOP read confirmations, migrate from Comala / Page Approval, and export verified audit trails.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="card">
+      <h2>1. Quickstart Guide (5-Minute Setup)</h2>
+      <ol>
+        <li><strong>Install &amp; Verify Forge SQL Schema:</strong> Install Confluence Seal from the Atlassian Marketplace. Open <strong>Apps &rarr; Confluence Seal — Governance &amp; Comala Importer</strong> and click <strong>Initialize / Verify Forge SQL Schema</strong> to confirm all 6 tables are ready.</li>
+        <li><strong>Configure Space Governance Policy (Space Admins):</strong> Select a Space from the dropdown (or enter a Space ID manually if your site has &gt; 50 spaces). Choose <code>SINGLE_SIGNER</code>, <code>QUORUM</code>, or <code>DUAL_FOUR_EYES</code> (Advanced), set minimum required approvers, toggle <strong>Require 21 CFR Part 11 Challenge Attestation</strong> and <strong>Auto-Invalidate Seal on Page Edit</strong>, then click <strong>Save Space Governance Policy</strong>.</li>
+        <li><strong>Approve &amp; Seal a Page:</strong> Open any Confluence page and click <strong>Approval Seal</strong> beneath the page title. Choose a <strong>Signing Meaning</strong> and click <strong>Approve &amp; Seal Version</strong>. Refreshing displays the dynamic <code>Approved (vX)</code> badge directly on the page header.</li>
+        <li><strong>Verify Automatic Invalidation (&lt; 2s):</strong> Edit and publish a change to the sealed page. Confluence Seal computes the new SHA-256 digest, marks the byline <code>Stale - Modified since vX</code>, and appends <code>AUTO_INVALIDATED_ON_EDIT</code> to the hash chain.</li>
+        <li><strong>Export Verified Audit Trail:</strong> Click the page <strong>&bull;&bull;&bull; menu &rarr; Apps &rarr; Export Seal Audit Trail (ISO / Part 11)</strong> to verify chain integrity from <code>GENESIS_HASH</code> and export JSON or CWE-1236 formula-safe RFC-4180 CSV.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <h2>2. Standard vs. Advanced Editions &amp; Pricing Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free (&le; 10 Users — <code>$0</code>)</th>
+              <th>Standard (<code>$1.40/user/mo</code>)</th>
+              <th>Advanced (<code>$2.60/user/mo</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Version-Bound SHA-256 Seal &amp; &lt; 2s Auto-Invalidation</td>
+              <td><span class="pill-yes">Included</span></td>
+              <td><span class="pill-yes">Included</span></td>
+              <td><span class="pill-yes">Included</span></td>
+            </tr>
+            <tr>
+              <td>Single-Signer &amp; Multi-Approver Quorum Workflows</td>
+              <td>Up to 25 pages</td>
+              <td>Unlimited pages</td>
+              <td>Unlimited pages</td>
+            </tr>
+            <tr>
+              <td>SOP Read Confirmations (with Self-Acknowledge)</td>
+              <td>Up to 25 pages</td>
+              <td>Unlimited pages</td>
+              <td>Unlimited + Due Dates</td>
+            </tr>
+            <tr>
+              <td>Hash-Chained Audit Log &amp; RFC-4180 CSV / JSON Export</td>
+              <td><span class="pill-yes">Included</span></td>
+              <td><span class="pill-yes">Included</span></td>
+              <td><span class="pill-yes">Full Chain Verifier</span></td>
+            </tr>
+            <tr>
+              <td><strong>Four-Eyes Segregation of Duties</strong> (Blocks Self-Approval)</td>
+              <td><span class="pill-neutral">&mdash;</span></td>
+              <td><span class="pill-neutral">&mdash;</span></td>
+              <td><span class="pill-yes">Included</span></td>
+            </tr>
+            <tr>
+              <td><strong>FDA 21 CFR Part 11</strong> (60s Code + Full-Name Attestation)</td>
+              <td><span class="pill-neutral">&mdash;</span></td>
+              <td><span class="pill-neutral">&mdash;</span></td>
+              <td><span class="pill-yes">Included</span></td>
+            </tr>
+            <tr>
+              <td><strong>1-Click Comala / Page Approval Space Importer</strong></td>
+              <td>1 trial space (10 pages)</td>
+              <td><span class="pill-neutral">&mdash;</span></td>
+              <td><span class="pill-yes">Unlimited Spaces</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Annual Billing Discount:</strong> Save <strong>17% (~2 months free)</strong> on annual subscriptions
+        (e.g., 100 users on Standard = <code>$140/mo</code> or <code>$1,394.40/yr</code>; 100 users on Advanced = <code>$260/mo</code> or <code>$2,589.60/yr</code>).
+        30-day Enterprise Evaluation Trials run with unlimited pages so large QA teams can validate full workflows before purchasing.
+      </p>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>3. 21 CFR Part 11 &amp; Four-Eyes Guide</h2>
+        <p>When enabled on a Space by a Space Administrator (Advanced Edition):</p>
+        <ul>
+          <li><strong>Four-Eyes (<code>DUAL_FOUR_EYES</code>):</strong> Compares the page version's author ID against the authenticated approver. Authors cannot self-approve their own revisions, and pages cannot downgrade below the Space policy floor.</li>
+          <li><strong>60-Second Part 11 Challenge:</strong> Signers select an explicit <strong>Signing Meaning</strong> (e.g., <em>QA Final Approver</em>), click <strong>Request Part 11 Verification Code (60s)</strong>, re-type the 6-character unambiguous code (<code>A-Z2-9</code>), and confirm their full Atlassian profile display name.</li>
+          <li><strong>Single-Use Replay Protection:</strong> Challenges consume atomically in Forge SQL and produce a deterministic SHA-256 <code>reauth_attestation_token</code> chained into the audit ledger.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. 1-Click Comala &amp; Page Approval Importer</h2>
+        <p>Zero-destructive migration designed for teams moving from legacy approval plugins:</p>
+        <ul>
+          <li>Open <strong>Governance &amp; Comala Importer</strong> as a Confluence Space Administrator.</li>
+          <li>Select the target Space and choose either <strong>Comala Document Management</strong> (<code>workflow</code>, <code>cw-state</code>, <code>state</code>) or <strong>Appfire Page Approval</strong> (<code>pageapproval</code>, <code>page-approval</code>).</li>
+          <li>Click <strong>Start Zero-Destructive Space Import</strong>. Our 900s background queue scans 50 pages per cursor batch, skips regular pages without legacy macros, records <code>COMALA_HISTORICAL_IMPORT</code> entries in the hash chain, and <strong>never modifies source page XHTML</strong>.</li>
+          <li>Re-running an import on the same space is 100% idempotent—existing version seals are never overwritten.</li>
+        </ul>
+      </article>
+    </div>
+
+    <section class="card section" aria-labelledby="docs-faq">
+      <h2 id="docs-faq">5. Operational &amp; Audit FAQ</h2>
+      <h3>What happens when an approved Confluence page is edited?</h3>
+      <p>
+        Within 2 seconds of any semantic content edit, Confluence Seal recalculates the canonical SHA-256 digest, flips the page byline badge to <code>Stale - Modified since vX</code>, marks the seal <code>INVALIDATED_BY_EDIT</code>, and appends an <code>AUTO_INVALIDATED_ON_EDIT</code> entry to the hash chain.
+      </p>
+      <h3>Are 30-day Enterprise Evaluation Trials capped at 25 pages?</h3>
+      <p>
+        No. Only the permanent Free Tier (<code>&le; 10 users</code>) has a 25-page limit. All 30-day Marketplace Evaluation Trials unlock unlimited governed pages.
+      </p>
+      <h3>Can we export our compliance audit logs if our subscription expires?</h3>
+      <p>
+        Yes. Unlicensed or expired sites transition cleanly into Read-Only mode, preserving historical approval visibility and unrestricted JSON / RFC-4180 CSV audit trail exports.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2027 Veriseal Labs &middot; Confluence Seal (100% Runs on Atlassian)</div>
+      <div class="footer-links">
+        <a href="index.html">Trust Center</a>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy &amp; Security</a>
+        <a href="terms.html">EULA &amp; SLA</a>
+        <a href="llms.txt">LLMs.txt</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
