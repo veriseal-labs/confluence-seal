@@ -1,4 +1,4 @@
-# Confluence Seal Trust Center — Search & Generative AI Indexing Policy
+# Veriseal: Page Approval Seal for Confluence — Search & Generative AI Indexing Policy
 User-agent: Googlebot
 Allow: /
 

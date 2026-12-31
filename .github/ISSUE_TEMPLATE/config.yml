@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Veriseal Documentation & Quickstart
+    url: https://veriseal-labs.github.io/confluence-seal/docs.html
+    about: 5-minute setup guide, screenshots, comparison matrix, and Comala migration docs.
+  - name: Confidential Security Disclosure (Email)
+    url: mailto:rustmev789@gmail.com
+    about: Report potential security vulnerabilities or privacy inquiries privately to Veriseal Labs.
+  - name: Zero-Egress Privacy & Security Statement
+    url: https://veriseal-labs.github.io/confluence-seal/privacy.html
+    about: 100% Runs on Atlassian architecture, scopes, and data residency details.
