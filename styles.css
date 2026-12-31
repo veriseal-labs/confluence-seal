@@ -273,6 +273,34 @@ a:hover {
   flex-shrink: 0;
 }
 
+.col-highlight {
+  background: #f0fdf4;
+  border-left: 2px solid #86efac;
+  border-right: 2px solid #86efac;
+}
+
+th.col-highlight {
+  background: #dcfce7;
+  color: #064e3b;
+}
+
+.pill-warn {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #fcd34d;
+}
+
+.comparison-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
 /* Main Content Cards & Grids */
 main {
   padding: 36px 0 60px;

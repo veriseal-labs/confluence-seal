@@ -30,6 +30,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="index.html">Trust Center</a>
+        <a href="index.html#comparison">Compare</a>
         <a href="docs.html">Documentation</a>
         <a href="privacy.html">Privacy &amp; Security</a>
         <a class="active" href="terms.html">EULA &amp; SLA</a>
@@ -65,19 +66,24 @@
       <ul>
         <li><strong>Free Tier (<code>&le; 10 Users</code>):</strong> Includes up to 25 governed pages with version-bound approval seals, auto-invalidation, read confirmations, and a 1-space / 10-page Comala import trial.</li>
         <li><strong>Standard Edition (and 30-Day Evaluation Trial):</strong> Unlimited governed pages, Single-Signer &amp; Quorum workflows, Read Confirmations, and page-level JSON/CSV audit exports.</li>
-        <li><strong>Advanced Edition:</strong> Includes all Standard features plus Four-Eyes Segregation of Duties (blocking author self-approval), Space-level governance floors, 21 CFR Part 11 single-use 60-second challenge attestation (with full-name confirmation), SOP read-confirmation due dates, and unlimited 1-Click Comala / Page Approval Space Imports.</li>
+        <li><strong>Advanced Edition:</strong> Includes all Standard features plus Four-Eyes Segregation of Duties (blocking author self-approval), Space-level governance floors, 21 CFR Part 11-aligned single-use 60-second challenge attestation (with full-name confirmation and invalid-attempt audit logging), SOP read-confirmation due dates, and unlimited 1-Click Comala / Page Approval Space Imports.</li>
         <li><strong>Unlicensed / Expired State:</strong> Write operations (new approvals, review requests, policy edits, space imports) are disabled while historical seals and JSON/CSV audit trail exports remain accessible in <strong>Read-Only mode</strong> to ensure uninterrupted regulatory audit portability.</li>
       </ul>
     </article>
 
     <article class="card">
-      <h2>2. Compliance Responsibility Disclaimer</h2>
+      <h2>2. Regulatory &amp; GxP Validation Disclaimer (Shared Responsibility)</h2>
       <p>
-        <strong>Veriseal: Page Approval Seal for Confluence</strong> provides technical controls (cryptographic SHA-256
-        content hashing, hash-chained audit logs, Segregation of Duties, and 21 CFR Part 11 signing-meaning challenges)
-        to assist Customer in achieving ISO 27001, SOC 2, ISO 9001, and FDA 21 CFR Part 11 compliance. Customer remains
-        solely responsible for validating the App within its own Quality Management System (QMS), configuring appropriate
-        Confluence Cloud SSO/MFA and space permissions, and maintaining internal standard operating procedures.
+        <strong>FDA does not certify software products directly.</strong> Veriseal provides technical electronic
+        record and signature controls aligned with 21 CFR Part 11 (including 60-second challenge re-authentication,
+        full-name attestation, signing meaning, invalid-attempt audit logging, and tamper-evident SHA-256 audit
+        trails); final regulatory compliance depends on the customer's administrative policies, SOPs, and
+        organizational IQ/OQ/PQ validation.
+      </p>
+      <p>
+        Customer remains solely responsible for validating the App within its own Quality Management System (QMS),
+        configuring appropriate Confluence Cloud SSO/MFA and space permissions, and maintaining internal standard
+        operating procedures for ISO 27001, SOC 2, ISO 9001, and GxP compliance.
       </p>
     </article>
 

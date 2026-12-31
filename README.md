@@ -2,7 +2,7 @@
 
 # Veriseal: Page Approval Seal for Confluence
 
-**Zero-Egress Cryptographic Page Approval Workflow, FDA 21 CFR Part 11 Electronic Signatures, Four-Eyes Review & 1-Click Comala Migration — 100% Runs on Atlassian.**
+**Zero-Egress Cryptographic Page Approval Workflow, 21 CFR Part 11-Aligned Electronic Signature Controls, Four-Eyes Review & 1-Click Comala Migration — 100% Runs on Atlassian.**
 
 - **Marketplace App Key:** `io.veriseallabs.confluence.seal`
 - **Production Release:** `v5.2.0` (Build `5001010`) — **100% Runs on Atlassian Eligible**
